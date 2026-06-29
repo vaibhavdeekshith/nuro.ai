@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --neuro-primary: #6366f1;
+  --neuro-primary-dark: #4f46e5;
+  --neuro-secondary: #8b5cf6;
+  --neuro-accent: #06b6d4;
+  --neuro-success: #10b981;
+  --neuro-warning: #f59e0b;
+  --neuro-danger: #ef4444;
+  --neuro-bg: #f8fafc;
+  --neuro-card: #ffffff;
+  --neuro-text: #1e293b;
+  --neuro-text-muted: #64748b;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+/* Brain score circular progress */
+.brain-score-circle {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.brain-score-circle svg {
+  transform: rotate(-90deg);
+}
+
+.brain-score-circle .progress-ring {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+/* Card hover effects */
+.neuro-card {
+  transition: all 0.3s ease;
+}
+
+.neuro-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Button styles */
+.neuro-btn {
+  transition: all 0.2s ease;
+}
+
+.neuro-btn:hover {
+  transform: translateY(-1px);
+}
+
+.neuro-btn:active {
+  transform: translateY(0);
+}
+
+/* Game animations */
+.game-cell {
+  transition: all 0.2s ease;
+}
+
+.game-cell.highlight {
+  animation: scale-in 0.3s ease-out;
+}
+
+.game-cell:hover {
+  transform: scale(1.05);
+}
+
+/* Gradient backgrounds */
+.bg-gradient-neuro {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+}
+
+.bg-gradient-neuro-light {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(6, 182, 212, 0.1) 100%);
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Tab styles */
+.tab-active {
+  position: relative;
+}
+
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 1px;
+}
